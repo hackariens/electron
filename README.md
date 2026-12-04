@@ -1,101 +1,73 @@
-# Welcome to @hackariens/electron 👋
+# @hackariens/electron
 
-![Version](https://img.shields.io/badge/version-1.0.0-blue.svg?cacheSeconds=2592000)
-![Documentation](https://img.shields.io/badge/documentation-yes-brightgreen.svg)
-[![Maintenance](https://img.shields.io/badge/Maintained%3F-yes-green.svg)](https://github.com/hackariens/electron/graphs/commit-activity)
-![Continuous Integration](https://github.com/hackariens/electron/actions/workflows/ci.yml/badge.svg?branch=develop)
+Electron app template from Hackariens.
 
-> Template de nouveau project electron
+## Prerequisites
 
-## 🏠 [Homepage](https://github.com/hackariens/electron#readme)
+- [Node.js](https://nodejs.org/) 24 (see `.nvmrc`)
+- [Task](https://taskfile.dev/) (for lint tasks)
+- Git (clone with submodules)
 
-<!-- ALL-CONTRIBUTORS-BADGE:START - Do not remove or modify this section -->
-![All Contributors](https://img.shields.io/badge/all_contributors-6-orange.svg?style=flat-square)
-<!-- ALL-CONTRIBUTORS-BADGE:END -->
-
-## Need
-
-Software:
-
-- [task](https://taskfile.dev/)
-- [nodejs](https://nodejs.org/)
-
-## Download
+## Setup
 
 ```sh
 git clone --recursive git@github.com:hackariens/electron.git electron
 cd electron
+git submodule update --init --recursive
+npm install
 ```
 
-## Environnment
+Copy `.env.example` to `.env` if you need to override Taskfile variables (optional).
 
-Edit .env with .env.example
+## Run
 
-## # Launch
-
-``` sh
-npm run build
+```sh
+npx electron apps/main.js
 ```
 
-## Author
+## Build
 
-👤 **koromerzhin**
+Builds are driven by the root `electron-builder.json` (output `dist/`):
 
-- Website: [https://www.letoullec.fr](https://www.letoullec.fr)
-- Twitter: [@koromerzhin](https://twitter.com/koromerzhin)
-- Github: [@koromerzhin](https://github.com/koromerzhin)
-- LinkedIn: [@koromerzhin](https://linkedin.com/in/koromerzhin)
+```sh
+npx electron-builder --config electron-builder.json
+# or platform-specific:
+npx electron-builder --linux --config electron-builder.json
+npx electron-builder --win   --config electron-builder.json
+npx electron-builder --mac   --config electron-builder.json
+```
 
-## 🤝 Contributing
+On Linux CI, wrap with `xvfb-run -a`.
 
-Contributions, issues and feature requests are welcome!
-Feel free to check
-[issues page](https://github.com/hackariens/electron/issues).
-You can also take a look at the
-[contributing guide](https://github.com/hackariens/electron/blob/develop/CONTRIBUTING.md).
+> Note: there is no `npm run build` script at the root.
+> `apps/package.json` build scripts are stale.
 
-## Show your support
+## Lint
 
-Give a ⭐️ if this project helped you!
+```sh
+task lint:all   # yaml + markdown + GitHub Actions
+task lint:yml
+task lint:md
+task lint:action
+```
 
-## 📝 License
+Requires the Task CLI; `actionlint` needs Go (auto-installed if missing).
 
-Copyright © 2019 [koromerzhin](https://github.com/koromerzhin).
+## Release
 
-This project is
-[MIT](https://github.com/hackariens/electron/blob/develop/LICENSE) licensed.
+```sh
+npm run release   # release-it; requires branch "main"
+```
 
-## ✨ Contributors
+## Structure
 
-Thanks goes to these wonderful people
-([emoji key](https://allcontributors.org/docs/en/emoji-key)):
+```text
+apps/          Electron main process (main.js) + renderer (index.html)
+electron-builder.json   Build config (root)
+Taskfile.yml            Task runner entrypoint
+taskfiles/              Git submodule (shared taskfiles — do not edit here)
+```
 
-<!-- ALL-CONTRIBUTORS-LIST:START - Do not remove or modify this section -->
-<!-- prettier-ignore-start -->
-<!-- markdownlint-disable -->
-<table>
-  <tbody>
-    <tr>
-      <td align="center" valign="top" width="14.28%"><a href="https://github.com/koromerzhin"><img src="https://avatars0.githubusercontent.com/u/308012?v=4" width="100px;" alt=""/><br /><sub><b>Le TOULLEC Martial</b></sub></a></td>
-      <td align="center" valign="top" width="14.28%"><a href="https://www.mend.io/free-developer-tools/renovate/"><img src="https://avatars.githubusercontent.com/u/25180681?v=4" width="100px;" alt=""/><br /><sub><b>Mend Renovate</b></sub></a></td>
-      <td align="center" valign="top" width="14.28%"><a href="https://github.com/apps/dependabot"><img src="https://avatars.githubusercontent.com/in/29110?v=4" width="100px;" alt=""/><br /><sub><b>dependabot[bot]</b></sub></a></td>
-      <td align="center" valign="top" width="14.28%"><a href="https://github.com/apps/mend-bolt-for-github"><img src="https://avatars.githubusercontent.com/in/16809?v=4" width="100px;" alt=""/><br /><sub><b>mend-bolt-for-github[bot]</b></sub></a></td>
-      <td align="center" valign="top" width="14.28%"><a href="https://github.com/apps/renovate"><img src="https://avatars.githubusercontent.com/in/2740?v=4" width="100px;" alt=""/><br /><sub><b>renovate[bot]</b></sub></a></td>
-      <td align="center" valign="top" width="14.28%"><a href="https://github.blog/2022-08-15-the-next-step-for-lgtm-com-github-code-scanning/"><img src="https://avatars.githubusercontent.com/u/116650770?v=4" width="100px;" alt=""/><br /><sub><b>LGTM Migrator</b></sub></a></td>
-    </tr>
-  </tbody>
-</table>
+## License
 
-<!-- markdownlint-restore -->
-<!-- prettier-ignore-end -->
-
-<!-- ALL-CONTRIBUTORS-LIST:END -->
-
-This project follows the
-[all-contributors](https://github.com/all-contributors/all-contributors)
-specification. Contributions of any kind welcome!
-
----
-
-_This README was generated with ❤️ by
-[readme-md-generator](https://github.com/kefranabg/readme-md-generator)_
+MIT © koromerzhin
