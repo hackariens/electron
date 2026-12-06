@@ -14,7 +14,6 @@ includes:
 
 vars:
   # Variables avec valeurs par défaut depuis .env ou valeurs de fallback
-  PROJECT_NAME: '{{.PROJECT_NAME | default "electron"}}'
   ENVIRONMENT: '{{.ENVIRONMENT | default "development"}}'
   STACK_NAME: '{{.STACK | default "electron"}}'
   FOLDERLAMPY: '{{.FOLDERLAMPY | default "electron"}}'
@@ -30,25 +29,12 @@ tasks:
     - task --list
     - echo ""
 
-  lint:all:
-    desc: "Exécute tous les linters disponibles"
-    cmds:
-    - task: lint:yml
-      vars:
-        IGNORE_DIR: "taskfiles"
-    - task: lint:md
-      vars:
-        IGNORE_DIR: "taskfiles"
-    - task: lint:action
-
-  info:
-    desc: "Affiche les informations du projet avec les variables d'environnement"
+  help:
+    desc: "Affiche l'aide détaillée"
+    aliases: [ h ]
     silent: true
     cmds:
-    - |
-      export PROJECT_VERSION=$(jq -r .version package.json)
-      echo "🛠️  {{.PROJECT_NAME}} v$PROJECT_VERSION - Collection de Taskfiles"
-      echo "Environnement: {{.ENVIRONMENT}}"
+    - task: default
 
   hooks:install:
     desc: "Installe les git hooks (.githooks) via core.hooksPath"
@@ -63,9 +49,22 @@ tasks:
     - git config --unset core.hooksPath || true
     - echo "✅ Git hooks désinstallés"
 
-  help:
-    desc: "Affiche l'aide détaillée"
-    aliases: [ h ]
+  info:
+    desc: "Affiche les informations du projet avec les variables d'environnement"
     silent: true
     cmds:
-    - task: default
+    - |
+      export PROJECT_VERSION=$(jq -r .version package.json)
+      echo "🛠️  {{.STACK_NAME}} v$PROJECT_VERSION - Collection de Taskfiles"
+      echo "Environnement: {{.ENVIRONMENT}}"
+
+  lint:all:
+    desc: "Exécute tous les linters disponibles"
+    cmds:
+    - task: lint:yml
+      vars:
+        IGNORE_DIR: "taskfiles"
+    - task: lint:md
+      vars:
+        IGNORE_DIR: "taskfiles"
+    - task: lint:action
