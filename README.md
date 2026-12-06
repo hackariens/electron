@@ -1,5 +1,7 @@
 # @hackariens/electron
 
+![Version](https://img.shields.io/github/v/tag/hackariens/electron)
+
 Electron app template from Hackariens.
 
 ## Prerequisites
