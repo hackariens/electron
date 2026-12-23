@@ -21,6 +21,6 @@
     "electron": "44.5.*",
     "electron-builder": "26.15.*",
     "jscpd": "5.4.*",
-    "release-it": "21.1.*"
+    "release-it": "21.3.*"
   }
 }
